@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import UPNG from "upng-js";
+import { saveImageElement } from "./shared-assets";
 
 type Adjustment = "Blur" | "Exposure" | "Saturation" | "Contrast" | "Hue" | "Low Res";
 type Stroke = { x: number; y: number; r: number; mode: "add" | "subtract" };
@@ -466,6 +467,8 @@ export default function Home() {
       return () => cancelAnimationFrame(t);
     }
   }, [ready, render]);
+  useEffect(()=>{if(photo)saveImageElement("photo",photo)},[photo]);
+  useEffect(()=>{if(depth)saveImageElement("depth",depth)},[depth]);
   const load = async (
     file: File | undefined,
     setter: (i: HTMLImageElement) => void,
